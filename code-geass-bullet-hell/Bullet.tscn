@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://g06rs2n7kaal"]
+
+[ext_resource type="Script" uid="uid://b3e8pjd0e3igl" path="res://bullet.gd" id="1_4s4u5"]
+[ext_resource type="Texture2D" uid="uid://dr6e7k6clk0qq" path="res://bullet.png" id="2_4s4u5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4s4u5"]
+size = Vector2(12, 12)
+
+[node name="Bullet" type="Area2D" unique_id=615233576]
+script = ExtResource("1_4s4u5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1829384705]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("2_4s4u5")
+
+[node name="KillTimer" type="Timer" parent="." unique_id=124930680]
+wait_time = 10.0
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=205011392]
+shape = SubResource("RectangleShape2D_4s4u5")

@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://q81ww1rw0g0a"]
+
+[ext_resource type="Script" uid="uid://b2paxed253dcs" path="res://enemy.gd" id="1_s7bn3"]
+[ext_resource type="Texture2D" uid="uid://bn5cv4wfyp3fp" path="res://ArthurSprites.png" id="3_2hac7"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6d4v"]
+atlas = ExtResource("3_2hac7")
+region = Rect2(0, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qp131"]
+atlas = ExtResource("3_2hac7")
+region = Rect2(24, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6do27"]
+atlas = ExtResource("3_2hac7")
+region = Rect2(48, 96, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rvmyp"]
+atlas = ExtResource("3_2hac7")
+region = Rect2(72, 96, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2nxwx"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6d4v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qp131")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6do27")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rvmyp")
+}],
+"loop": true,
+"name": &"shoot",
+"speed": 15.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7bn3"]
+size = Vector2(65, 54)
+
+[node name="Enemy" type="Node2D" unique_id=400409595]
+script = ExtResource("1_s7bn3")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1982658124]
+
+[node name="Rotator" type="Node2D" parent="." unique_id=1161167013]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=6350612]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_2nxwx")
+animation = &"shoot"
+frame = 3
+frame_progress = 1.0
+
+[node name="BossHurtbox" type="Area2D" parent="." unique_id=2125258154 groups=["boss_hurtbox"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossHurtbox" unique_id=1119537921]
+position = Vector2(-0.5, 5)
+shape = SubResource("RectangleShape2D_s7bn3")
+
+[connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

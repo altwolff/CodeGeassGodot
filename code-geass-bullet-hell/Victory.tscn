@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://cd0nyn8dkae83"]
+
+[ext_resource type="Texture2D" uid="uid://bfapmdm7hvyuj" path="res://au_bg308a.nbfs.png" id="1_1xd76"]
+[ext_resource type="Script" uid="uid://dqp12sdmc55uu" path="res://game_over.gd" id="1_durdf"]
+[ext_resource type="AudioStream" uid="uid://d2uda6mrron3f" path="res://song18.mp3" id="2_dpnpy"]
+
+[node name="Victory" type="Node2D" unique_id=1279113289]
+script = ExtResource("1_durdf")
+
+[node name="AuBg308a_nbfs" type="Sprite2D" parent="." unique_id=1211655380]
+position = Vector2(576, 324)
+scale = Vector2(4.2352943, 3.1153846)
+texture = ExtResource("1_1xd76")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="AuBg308a_nbfs" unique_id=360431928]
+stream = ExtResource("2_dpnpy")
+autoplay = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1656620056]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=112427718]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -118.5
+offset_top = 195.0
+offset_right = 118.5
+offset_bottom = 261.0
+grow_horizontal = 2
+
+[node name="RETRY" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1991161726]
+layout_mode = 2
+text = "RETRY"
+
+[node name="QUIT" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1394276116]
+layout_mode = 2
+text = "QUIT"
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=2081072031]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -99.5
+offset_top = 73.0
+offset_right = 99.5
+offset_bottom = 140.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "VICTORY"
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer" unique_id=1961940738]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -28.0
+offset_top = 136.0
+offset_right = 28.0
+offset_bottom = 159.0
+grow_horizontal = 2
+text = "SCORE:"
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/RETRY" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/QUIT" to="." method="_on_quit_pressed"]

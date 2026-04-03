@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bdkrlhg6gd7d0"]
+
+[ext_resource type="PackedScene" uid="uid://q81ww1rw0g0a" path="res://Enemy.tscn" id="1_glv2v"]
+[ext_resource type="Texture2D" uid="uid://ctm47h0cbtj6d" path="res://au_bg273a.nbfs.png" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://bqoc5dgkawc0u" path="res://Player.tscn" id="2_uu6xs"]
+[ext_resource type="Script" uid="uid://dgwnmhm63svm5" path="res://ui.gd" id="4_cm0pq"]
+[ext_resource type="AudioStream" uid="uid://dskagunm1flhk" path="res://no_space_to_think.mp3" id="5_fos0i"]
+
+[node name="Main" type="Node2D" unique_id=413298298]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=76093350]
+
+[node name="CollisionPolygon2DTop" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1060879872]
+position = Vector2(0, 8)
+polygon = PackedVector2Array(0, 0, 1152, 0, 1152, 1, 0, 1, 0, 1)
+
+[node name="CollisionPolygon2DBottom" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=2092145238]
+polygon = PackedVector2Array(0, 648, 0, 647, 1152, 647, 1152, 648)
+
+[node name="CollisionPolygon2DLeft" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=1123224418]
+polygon = PackedVector2Array(0, 648, 1, 648, 2, 0, 0, 0)
+
+[node name="CollisionPolygon2DRight" type="CollisionPolygon2D" parent="StaticBody2D" unique_id=934862907]
+polygon = PackedVector2Array(1152, 648, 1152, 0, 1150, 0, 1150, 648)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=888126950]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_r0du0")
+
+[node name="Enemy" parent="." unique_id=400409595 instance=ExtResource("1_glv2v")]
+position = Vector2(575, 153)
+
+[node name="Player" parent="." unique_id=68132158 instance=ExtResource("2_uu6xs")]
+position = Vector2(581, 382)
+scale = Vector2(2.5, 2.5)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=476143337]
+script = ExtResource("4_cm0pq")
+
+[node name="HPLabel" type="Label" parent="UI" unique_id=872889316]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -707.0
+offset_top = -49.0
+offset_right = -439.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 35
+
+[node name="BossLabel" type="Label" parent="UI" unique_id=1991744263]
+offset_left = 487.0
+offset_top = 3.0
+offset_right = 664.0
+offset_bottom = 43.0
+theme_override_font_sizes/font_size = 29
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=314188387]
+offset_left = 8.0
+offset_top = 7.0
+offset_right = 48.0
+offset_bottom = 30.0
+
+[node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=2023385492]
+stream = ExtResource("5_fos0i")
+autoplay = true
